@@ -32,6 +32,8 @@
 #### Include
 ```cpp
 #include <boost/sml.hpp>
+#include <cassert>
+#include <cstdio>
 namespace sml = boost::sml;
 ```
 
@@ -53,13 +55,13 @@ struct timeout {};
 
 #### Guards
 ```cpp
-constexpr auto is_valid = [](const auto& event) { return event.valid; };
+const auto is_valid = [](const auto& event) { return event.valid; };
 ```
 
 #### Actions
 ```cpp
-constexpr auto send_fin = [](sender& s) { s.send(fin{0}); };
-constexpr auto send_ack = [](const auto& event, sender& s) { s.send(event); };
+const auto send_fin = [](sender& s) { s.send(fin{0}); };
+const auto send_ack = [](const auto& event, sender& s) { s.send(event); };
 ```
 
 #### State Machine
